@@ -3349,7 +3349,7 @@ function act2(a,d){
   case "calcupd":calcUpdate();return;
   case "tadjust":var TT=S.targets;if(!TT)return;var tcal=TT.cal||(TT.p*4+TT.c*4+TT.f*9);var q=Math.round(TT.p*4/tcal*100),w=Math.round(TT.c*4/tcal*100);session.calcRes={bmr:0,tdee:0,cal:tcal,pp:q,pc:w,pf:100-q-w,goal:"custom"};drafts.c_cal=String(tcal);drafts.c_pp=String(q);drafts.c_pc=String(w);drafts.c_pf=String(100-q-w);session.fuel="calc";render();return;
   case "calcuse":var cr=session.calcRes;if(!cr)return;var cg=macroG(cr.cal,cr.pp,cr.pc,cr.pf);S.targets={cal:cr.cal,p:cg.p,c:cg.c,f:cg.f};save();session.fuel="track";toast("Targets saved. You can change them anytime.");render();return;
-  case "tmanual":var tc=num(drafts.t_cal);if(!(tc>0)){toast("Enter a calorie target first");return}S.targets={cal:Math.round(tc),p:Math.round(num(drafts.t_p)),c:Math.round(num(drafts.t_c)),f:Math.round(num(drafts.t_f))};save();session.fuel="track";toast("Targets saved");render();return;
+  case "tmanual":var tc=num(drafts.t_cal);if(!(tc>0)){toast("Enter your protein, carbs and fat first");return}S.targets={cal:Math.round(tc),p:Math.round(num(drafts.t_p)),c:Math.round(num(drafts.t_c)),f:Math.round(num(drafts.t_f))};save();session.fuel="track";toast("Targets saved");render();return;
   case "cleartargets":S.targets=null;save();toast("Targets cleared");render();return;
   case "mday":var cd=session.macroDate||today(),xd=new Date(cd+"T12:00:00");xd.setDate(xd.getDate()+(+d.d));var nd=dstr(xd);if(nd>today())return;session.macroDate=nd===today()?"":nd;session.editMacro=null;render();return;
   case "editmacro":S.macroLog.forEach(function(e){if(e.id===d.id){drafts.em_name=e.name;drafts.em_cal=String(e.cal);drafts.em_p=String(e.p);drafts.em_c=String(e.c);drafts.em_f=String(e.f)}});session.editMacro=d.id;render();return;
@@ -5710,7 +5710,7 @@ act8=function(a,d){
     mLog(f,q,a2.meal);save();toast("Added");session.fuel="track";session.fa=null;render();return;
   case "faquick":
     var nm=(drafts.m_name||"").trim()||"Quick add",pr=num(drafts.m_p),cb=num(drafts.m_c),ft=num(drafts.m_f),cr=drafts.m_cal,hc=cr!==undefined&&String(cr).trim()!=="";
-    if(!hc&&!(pr||cb||ft)){toast("Add calories or a macro");return}
+    if(!hc&&!(pr||cb||ft)){toast("Add a macro");return}
     var kc=hc?num(cr):Math.round(4*pr+4*cb+9*ft);
     if(kc>10000||pr>1000||cb>1500||ft>1000){toast("Those numbers look off");return}
     S.macroLog.push({id:uid(),ts:Date.now(),date:mDate(),meal:faState().meal,name:nm,serv:"quick add",qty:1,cal:Math.round(kc),p:r1(pr),c:r1(cb),f:r1(ft)});
@@ -5718,7 +5718,7 @@ act8=function(a,d){
   case "facsave":
     var cn=(drafts.cf_name||"").trim(),cs=(drafts.cf_serv||"").trim()||"1 serving",cp=num(drafts.cf_p),cc=num(drafts.cf_c),cf=num(drafts.cf_f),ck=drafts.cf_cal,hk=ck!==undefined&&String(ck).trim()!=="";
     if(!cn){toast("Add a name");return}
-    if(!hk&&!(cp||cc||cf)){toast("Add calories or a macro");return}
+    if(!hk&&!(cp||cc||cf)){toast("Add a macro");return}
     mFD();var nf={id:"u_"+uid(),name:cn,serv:cs,cal:Math.round(hk?num(ck):4*cp+4*cc+9*cf),p:r1(cp),c:r1(cc),f:r1(cf),sample:false,ts:Date.now()};
     S.foods.push(nf);["cf_name","cf_serv","cf_cal","cf_p","cf_c","cf_f"].forEach(function(x){drafts[x]=""});save();
     var a3=faState();a3.tab="search";a3.q="";a3.pick=nf.id;a3.qty="1";toast("Food saved");render();return;
@@ -8411,7 +8411,7 @@ act=function(a,d){
   if(a==="qameal"){session.qaMeal=d.m;render();return}
   if(a==="qaadd"){
     var pr=num(drafts.m_p),cb=num(drafts.m_c),ft=num(drafts.m_f),cr=drafts.m_cal,hc=cr!==undefined&&String(cr).trim()!=="";
-    if(!hc&&!(pr||cb||ft)){toast("Add calories or a macro");return}
+    if(!hc&&!(pr||cb||ft)){toast("Add a macro");return}
     var kc=hc?num(cr):Math.round(4*pr+4*cb+9*ft);
     if(kc>10000||pr>1000||cb>1500||ft>1000){toast("Those numbers look off");return}
     S.macroLog.push({id:uid(),ts:Date.now(),date:mDate(),meal:session.qaMeal||qaDefaultMeal(),name:(drafts.m_name||"").trim()||"Quick add",serv:"quick add",qty:1,cal:Math.round(kc),p:r1(pr),c:r1(cb),f:r1(ft)});
@@ -12329,8 +12329,9 @@ var CYX_FEEL={
  late:["Anything from calm to a little anxious","Cramps or twinges as your period nears","Feeling more tired or sensitive"]
 };
 var CYX_NOTE={ovulation:["An egg is released. You are in your fertile window, which spans about six days: the five days leading up to ovulation and the day of ovulation itself.","You are most likely to conceive within 3 days up to and including ovulation."]};
-var CYX_MEAN={menstrual:"Your lining sheds. Your cycle starts over.",follicular:"Your body prepares an egg. Energy builds.",ovulation:"An egg is released. Peak energy.",luteal:"Hormones peak, then drop before your period."};
-var CYX_COL={menstrual:"#ff4d6d",follicular:"#8adfe2",ovulation:"#ffe047",luteal:"#a855f7"};
+var CYX_HV={menstrual:["Uterus sheds its lining and your period starts.","Tired, emotional, crampy."],follicular:["Ovaries grow follicles and mature eggs.","Energized, focused, social, strong."],ovulation:["An ovary releases an egg.","Confident, sexy, heightened senses."],luteal:["Uterine lining thickens.","Bloated, moody, sudden cravings."]};
+var CYX_MEAN={menstrual:CYX_HV.menstrual[0]+"<br>Vibe: "+CYX_HV.menstrual[1].toLowerCase(),follicular:CYX_HV.follicular[0]+"<br>Vibe: "+CYX_HV.follicular[1].toLowerCase(),ovulation:CYX_HV.ovulation[0]+"<br>Vibe: "+CYX_HV.ovulation[1].toLowerCase(),luteal:CYX_HV.luteal[0]+"<br>Vibe: "+CYX_HV.luteal[1].toLowerCase()};
+var CYX_COL={menstrual:"#ff7fb8",follicular:"#ff8a5c",ovulation:"#f2c14e",luteal:"#7fdde0"};
 var CYX_NAME={menstrual:"Menstrual",follicular:"Follicular",ovulation:"Ovulation",luteal:"Luteal"};
 function cyxRanges(m){
   var len=m.len,P=m.P,ov=len-14;
@@ -14458,8 +14459,8 @@ fix267=function(){
     if(pop){
       var cd=pop.querySelector(".tdcard");
       if(cd){cd.style.setProperty("background","#241e2b","important");cd.style.setProperty("border","1.5px solid #ff4fa3","important");cd.style.setProperty("box-shadow","0 0 18px rgba(255,79,163,.45)","important")}
-      var h2=pop.querySelector("h2");if(h2)h2.style.setProperty("color","#ff4fa3","important");
-      var gb=pop.querySelector('[data-act="grocgo"]');if(gb){gb.style.setProperty("border","1.5px solid #ff4fa3","important");gb.style.setProperty("color","#ff4fa3","important");gb.style.setProperty("font-size","15px","important")}
+      var h2=pop.querySelector("h2");if(h2){h2.style.setProperty("color","#fff","important");h2.style.setProperty("-webkit-text-fill-color","#fff","important")}
+      var gb=pop.querySelector('[data-act="grocgo"]');if(gb){gb.style.setProperty("border","1.5px solid #fff","important");gb.style.setProperty("color","#fff","important");gb.style.setProperty("font-size","15px","important")}
       var cl=pop.querySelector('[data-act="todoclose"]');if(cl){cl.style.setProperty("color","#ff4fa3","important");cl.style.setProperty("border-color","transparent","important");cl.style.setProperty("background","none","important")}
       var pad=pop.querySelector(".tdpad");
       if(pad){
@@ -17201,7 +17202,7 @@ var _fz1256=fix267;fix267=function(){var r=_fz1256.apply(this,arguments);try{
 document.addEventListener("touchstart",function(e){var r=e.target.closest&&e.target.closest(".todopop .tpi, #todocard .todoi");if(!r||e.touches.length!==1){row=null;return}row=r;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;mv=false;r.style.transition="none"},{passive:true});
 document.addEventListener("touchmove",function(e){if(!row)return;var x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;if(!mv&&Math.abs(y)>Math.abs(x)){row=null;return}mv=true;dx=Math.min(0,x);row.style.transform="translateX("+dx+"px)";row.style.opacity=String(Math.max(.35,1+dx/260))},{passive:true});
 document.addEventListener("touchend",function(){if(!row)return;var r=row;row=null;r.style.transition="transform .18s ease,opacity .18s ease";
- if(dx<-80){var el=r.querySelector("[data-id]");var id=el&&el.getAttribute("data-id");r.style.transform="translateX(-110%)";r.style.opacity="0";if(id)setTimeout(function(){act("tododel",{id:id})},170)}
+ if(dx<-80){var el=r.querySelector("[data-id]");var id=el&&el.getAttribute("data-id");r.style.transform="translateX(-110%)";r.style.opacity="0";if(id)setTimeout(function(){act(session.grocMode&&r.closest(".todopop")?"grocdel":"tododel",{id:id})},170)}
  else{r.style.transform="";r.style.opacity=""}},{passive:true});
 })();
 /* v1258: Places to eat uses your location to find spots near you */
@@ -17693,14 +17694,14 @@ viewMyYear=function(){
   var moodNew=moodT?moodT.replace(/(<span class="nm">)[^<]*(<\/span>)/,"$1Mood summary$2"):T("mood","Mood summary","🙂","#ffb870");
   var first=out.indexOf(m[0]);
   m.forEach(function(x){out=out.replace(x,"")});
-  var ins=T("sumry","My summary","📊","#ffffff")+moodNew+T("accomp","Accomplishments","🏆","#b784e0")+T("chal","Completed challenges","✅","#7ad65a");
+  var cycT=m.filter(function(x){return /data-k="cycle"/.test(x)})[0];var ins=T("sumry","My summary","📊","#ffffff")+moodNew+(cycT?T("cycle","My cycle","🌸","#ff8a5c"):"")+T("accomp","Accomplishments","🏆","#b784e0")+T("chal","Completed challenges","✅","#7ad65a");
   return out.slice(0,first)+ins+out.slice(first)};
 var _a1293=act;
-act=function(a,d){if(a==="ovopen"&&d&&d.k==="cycle"&&!session.cycFrom){d={k:"mood"}}return _a1293(a,d)};
+act=function(a,d){return _a1293(a,d)};
 var _f1293=fix267;
 fix267=function(){var r=_f1293.apply(this,arguments);try{
   var app=document.getElementById("app");
-  if(app&&view==="myyear"&&session.ovOpen==="mood"&&!session.cycv&&!session.ydOpen&&!app.querySelector(".cyx-hero")){
+  if(false&&app&&view==="myyear"&&session.ovOpen==="mood"&&!session.cycv&&!session.ydOpen&&!app.querySelector(".cyx-hero")){
    var hid=false;try{hid=cyxHidden()}catch(e){}
    if(!hid){var mc=app.querySelector(".card.balx")||app.querySelector(".moodch");var an=mc?(mc.closest(".card")||mc):null;
     var cv=document.createElement("div");cv.innerHTML=cycleView();
@@ -17956,6 +17957,111 @@ fix267=function(){var r=_f1329.apply(this,arguments);try{var app=document.getEle
 'html body #app .hcre .hclist li::before{content:"\\2665";color:#ff4fa3;font-size:.7em;margin-right:8px;vertical-align:.1em}'+
 'html body #app .hcre .hcnone{text-align:center!important;margin:0 0 22px!important;font-family:Fredoka,Nunito,sans-serif!important;font-size:17px!important;font-style:normal!important;color:#bdb2bb!important}';
 document.head.appendChild(st)})();
+/* v1331: keep the tab bar pinned to the bottom of what is actually visible (iOS viewport quirks) */
+(function(){
+  var raf=0;
+  function editing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)}
+  function pin(){raf=0;try{
+    var n=document.getElementById("nav");if(!n)return;
+    var vv=window.visualViewport,h=vv?vv.height+vv.offsetTop:window.innerHeight,d=Math.round(window.innerHeight-h);
+    if(d>0&&editing())d=0;
+    n.style.setProperty("bottom",d+"px","important");
+    n.style.setProperty("transform","translate3d(0,0,0)","important");
+  }catch(e){}}
+  function q(){if(!raf)raf=requestAnimationFrame(pin)}
+  window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);window.addEventListener("orientationchange",q);
+  window.addEventListener("pageshow",q);window.addEventListener("focus",q);document.addEventListener("visibilitychange",q);
+  if(window.visualViewport){visualViewport.addEventListener("resize",q);visualViewport.addEventListener("scroll",q)}
+  setInterval(pin,700);q();
+})();
+/* v1332: log button images keep their own proportions on every phone width */
+(function(){var st=document.createElement("style");st.id="_st1332";st.textContent='html body #app .qlog .qbub.lgimg{aspect-ratio:636/602!important;height:auto!important;align-self:start!important}html body #app .qlog .qbub.lgimg img{width:100%!important;height:auto!important;aspect-ratio:636/602;object-fit:fill}';document.head.appendChild(st)})();
+/* v1333: more room under the greeting row; greeting text flows inline (max ~3 rows) */
+(function(){var st=document.createElement("style");st.id="_st1333";st.textContent=
+'html body #app .sechead.wzsh{margin-bottom:28px!important}'+
+'html body #app .sechead.wzsh>.greet{display:block!important;line-height:1.25!important}'+
+'html body #app .sechead.wzsh>.greet>*{display:inline!important;margin:0!important}'+
+'html body #app .sechead.wzsh>.greet>*:nth-child(2){margin-left:6px!important;font-size:14px!important;line-height:1.3!important}';
+document.head.appendChild(st)})();
+/* v1334: no calories anywhere: protein / carbs / fat goals only; no sugar row; no celebration box */
+(function(){var st=document.createElement("style");st.id="_st1334";st.textContent=
+'html body .mc .mcal,html body .mc .celchk,html body .mc .sugrow,html body .mc .sugtips,html body #app .celchk{display:none!important}'+
+'html body .mc .mmacros .mex{border-radius:14px!important;padding:10px 12px!important;background:#121014!important;margin:0 0 8px!important}'+
+'html body .mc .mmacros .mex .mbh span,html body .mc .mmacros .mex .mbh b{color:#f6efe4!important;font-size:19px!important}'+
+'html body .mc .mmacros .mex .mtrack{background:#3a3540!important}';
+document.head.appendChild(st)})();
+var _a1334=act;
+act=function(a,d){
+  if(a==="tsave2"){try{
+    var g=function(id,k){var el=document.getElementById(id);var v=el?el.value:(drafts[id]!==undefined?drafts[id]:(S.targets&&S.targets[k]));return parseFloat(v)||0};
+    var p=g("t_p","p"),c=g("t_c","c"),f=g("t_f","f"),cal=Math.round(4*p+4*c+9*f);
+    if(cal>0)drafts.t_cal=String(cal)}catch(e){}}
+  return _a1334(a,d)};
+var _f1334=fix267;
+fix267=function(){var r=_f1334.apply(this,arguments);try{
+  var app=document.getElementById("app");if(!app)return r;
+  /* calorie inputs: hide entry fields, remove the target tile */
+  ["m_cal","em_cal","cf_cal","c_cal","m_sg","em_sg","cf_sg"].forEach(function(id){var el=document.getElementById(id);if(el){var w=el.closest("label")||el.parentNode;if(w&&w!==app)w.style.setProperty("display","none","important")}});
+  var tc=document.getElementById("t_cal");if(tc){var w2=tc.closest("label")||tc.parentNode;if(w2&&w2.parentNode)w2.parentNode.removeChild(w2)}
+  /* macro split (percent of calories) */
+  [].slice.call(app.querySelectorAll("h3")).forEach(function(h){if(/^\s*Macro split\s*$/i.test(h.textContent)){var n=h.nextElementSibling;h.remove();while(n&&!/^(H2|H3)$/.test(n.tagName)){var nx=n.nextElementSibling;if(n.id==="splhint"||n.classList.contains("spin")||n.classList.contains("hint")||n.querySelector&&n.querySelector("[data-split],#sp_p,.splr")){n.remove();n=nx}else break}}});
+  var spx=document.getElementById("sp_p");if(spx){var tg=app.querySelector(".tgted");if(tg&&tg.parentNode){var sib=tg.nextElementSibling;while(sib){var nx2=sib.nextElementSibling;sib.remove();sib=nx2}}}
+  /* kcal text */
+  var tw=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,null),nodes=[],x;while(x=tw.nextNode())nodes.push(x);
+  nodes.forEach(function(t){var v=t.nodeValue;if(!/kcal|calorie/i.test(v))return;
+    var nv=v.replace(/[\d,]+\s*kcal\s*·\s*/gi,"").replace(/Where your calories come from/i,"Where your macros come from");
+    if(/^\s*[\d,]+\s*kcal\s*$/i.test(nv)){var pe=t.parentNode;if(pe&&pe!==app)pe.style.setProperty("display","none","important");nv=""}
+    if(nv!==v)t.nodeValue=nv});
+  /* stat cells labelled "cal" / "avg cal" */
+  [].slice.call(app.querySelectorAll("span,div,small,p,b,i,strong,em,li")).forEach(function(e){if(e.children.length===0&&/^\s*(avg )?cal\s*$|^\s*sugar\s*$/i.test(e.textContent)){var cell=e.parentNode;if(cell&&cell!==app)cell.style.setProperty("display","none","important")}else if(/^\s*cal\s*[\d,]+\s*$/i.test(e.textContent))e.style.setProperty("display","none","important")});
+  }catch(e){}return r};
+/* v1335: Scan a meal / camera button removed for now (can be added back later) */
+scanCard=function(){return ""};
+(function(){var st=document.createElement("style");st.id="_st1335";st.textContent='html body #app .qcam,html body .qmpop .qcam,html body label[for="foodPhoto"]{display:none!important}';document.head.appendChild(st)})();
+var _f1335=fix267;
+fix267=function(){var r=_f1335.apply(this,arguments);try{[].forEach.call(document.querySelectorAll('label.qcam,label[for="foodPhoto"],#foodPhoto'),function(x){x.remove()})}catch(e){}return r};
+
+/* v1337 to-do pop-up: darker row text, white titles, black check circles */
+(function(){var st=document.createElement("style");st.id="_st1337";st.textContent="html body #app .todopop .tpi .tx,html body #app .todopop .tpi textarea.txin,html body #app .todopop .tdin,html body #app .todopop .tdin::placeholder{color:#14101a!important;-webkit-text-fill-color:#14101a!important;opacity:1!important}\nhtml body #app .todopop .tdin::placeholder{color:#5c525f!important;-webkit-text-fill-color:#5c525f!important}\nhtml body #app .todopop .tpi.done .tx,html body #app .todopop .tpi.done textarea.txin{opacity:1!important;color:#4a4150!important;-webkit-text-fill-color:#4a4150!important}\nhtml body #app .todopop .tpi .todochk{border-color:#000!important;border-width:2px!important}\nhtml body #app .todopop .tpi .todochk[aria-checked=\"true\"]{background:#000!important}\nhtml body #app .todopop .tpi .todochk[aria-checked=\"true\"] span{border-color:#fff!important;filter:none!important}\nhtml body #app .todopop .card.qlcard.tdcard h2,html body #app .todopop .tdcard h2{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}\nhtml body #app .todopop .qlcard h2 button{color:#fff!important;border-color:#fff!important;-webkit-text-fill-color:#fff!important}";document.head.appendChild(st)})();
+var _f1337=fix267;fix267=function(){var r=_f1337.apply(this,arguments);try{var h=document.querySelector(".todopop h2");if(h){h.style.setProperty("color","#fff","important");h.style.setProperty("-webkit-text-fill-color","#fff","important")}}catch(e){}return r};
+
+/* v1339 cycle redesign: phase ring, You are here card, new palette, no neon */
+(function(){var st=document.createElement("style");st.id="_st1339";st.textContent="\nhtml body #app .cyx-title h1{color:#fff!important;text-shadow:none!important}\nhtml body #app .cyx-title p{color:#bdb2bb!important}\nhtml body #app .card.cyx,html body[data-set] #app .card.cyx,html body #app .card.cardcyc{position:relative;border:0!important;box-shadow:none!important;background:#1f1b24!important;color:#fff!important;border-radius:22px}\nhtml body #app .card.cyx::before,html body #app .card.cardcyc::before{content:\"\";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#ff4fa3,#a066ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}\nhtml body #app .card.cyx h2,html body #app .card.cardcyc h2{color:#fff!important;text-shadow:none!important}\nhtml body #app .cyx .cyx-p,html body #app .cyx-sub,html body #app .cyx-n small,html body #app .cyx-leg small{color:#bdb2bb!important}\nhtml body #app .cyx-hero .cyx-day,html body #app .cyx-hero .cyx-ph,html body #app .cyx-hero .cyx-mean,html body #app .cyx-here{display:none!important}\nhtml body #app .cyx-hero .cyd.lg,html body #app .cyx-hero .cyd.td.lg{background:#ff7fb8!important;border-color:#ff7fb8!important;color:#14111a!important;box-shadow:none!important}\nhtml body #app .cyx-hero .cyd.pr{border:2px dashed #ff7fb8!important}\nhtml body #app .cyx-hero .cymonth .cyd.sel:not(.td):not(.lg){box-shadow:inset 0 0 0 2px #fff!important}\nhtml body #app .cyx-hero .cymonth .cyd.sel.lg{box-shadow:inset 0 0 0 2px #fff!important}\nhtml body #app .cyx-hero .cybtn,html body #app .cyx-hero .cybtn:not(:disabled){background:#ff7fb8!important;color:#14111a!important;border:0!important;box-shadow:none!important}\nhtml body #app .cyx-hero .cybtn{min-height:44px!important;padding:8px 28px!important;font-size:17px!important;font-weight:800!important;border-radius:16px!important}\nhtml body #app .cyx-ar,html body #app .cyx-hero .cyx-wk .cyx-ar{border-color:#ff7fb8!important;color:#fff!important}\nhtml body #app .cyx-cd{border-color:#ff7fb8!important;background:transparent!important;color:#fff!important}\nhtml body #app .cyx-ck.on,html body #app .cyxck[aria-checked=\"true\"] .bx{background:#ff7fb8!important;border-color:#ff7fb8!important}\nhtml body #app .cyx-ck.on::after{border-color:#14111a!important}\nhtml body #app .cyx-q{background:rgba(255,255,255,.06)!important;border-left:3px solid #ff7fb8!important}\nhtml body #app .card.cyx.cyx-ph.cur{outline:2px solid var(--pc);box-shadow:none!important}\nhtml body #app .cyx-dot{box-shadow:none!important}\nhtml body #app .cyx-ph .cyx-m{color:#fff!important;font-weight:500}\nhtml body #app .cyx-ph .cyx-m b{color:var(--pc)}\nhtml body #app .cyx-body p b{color:var(--pc)}\nhtml body #app .cyx-u em,html body #app .cyx-feel,html body #app .cyx-body p{color:#f3ecf1!important}\nhtml body #app .cyx-ovw{color:#f2c14e!important}\nhtml body #app .cz-card{position:relative;background:#1f1b24;border-radius:22px;padding:18px 16px;margin-bottom:14px;color:#fff}\nhtml body #app .cz-card::before{content:\"\";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#ff4fa3,#a066ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}\nhtml body #app .cz-wheel{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:1}\nhtml body #app .cz-wheel svg{width:100%;height:100%;display:block}\nhtml body #app .cz-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px;pointer-events:none}\nhtml body #app .cz-mid small{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bdb2bb}\nhtml body #app .cz-mid b{font-size:54px;line-height:1;font-weight:700;margin:2px 0;color:#fff}\nhtml body #app .cz-mid b.sm{font-size:20px;line-height:1.2}\nhtml body #app .cz-mid span{font-size:20px;font-weight:700;color:var(--pc)}\nhtml body #app .cz-leg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:12px}\nhtml body #app .cz-leg span{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:#d9cfd6}\nhtml body #app .cz-leg i{width:11px;height:11px;border-radius:50%;background:var(--pc)}\nhtml body #app .cz-tag{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#14111a;background:var(--pc);padding:4px 12px;border-radius:999px}\nhtml body #app .cz-card h2.czh{font-size:28px;margin:10px 0 2px;color:#fff!important;text-transform:none;letter-spacing:0}\nhtml body #app .cz-d{color:#bdb2bb;font-size:15px;font-weight:700;margin:0 0 6px}\nhtml body #app .cz-kv{border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:8px}\nhtml body #app .cz-kv h4{margin:0 0 2px;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pc)}\nhtml body #app .cz-kv p{margin:0;font-size:16px;line-height:1.4;color:#f3ecf1}\nhtml body #app .cardcyc .cyst small,html body #app .cardcyc .cyhr>span{color:#bdb2bb!important}\nhtml body #app .cardcyc .cydots i.r{background:#ff7fb8!important}html body #app .cardcyc .cydots i.f{background:#f2c14e!important}html body #app .cardcyc .cydots i.o{background:#f2c14e!important;box-shadow:0 0 0 2px #fff inset}html body #app .cardcyc .cydots i{background:#4a4352}html body #app .cardcyc .cydots i.r,html body #app .cardcyc .cydots i.f,html body #app .cardcyc .cydots i.o{opacity:1}\nhtml body #app .cardcyc .cyst,html body #app .cardcyc .cyhr{border-top-color:rgba(255,255,255,.12)!important}\n";document.head.appendChild(st)})();
+var _cv1339=cycleView;
+cycleView=function(){
+  var out=_cv1339();
+  try{
+    var m=cyModel(),t=m.t,selD=session.cyxSel?cyD(session.cyxSel):t,isT=cyDiff(selD,t)===0,RR=cyxRanges(m),mp2=cyMaps(m),I=cyxInfo(selD,m,mp2,RR),ph=I.ph,N=Math.max(21,Math.min(45,m.len)),cd=I.cd||0;
+    var COL=CYX_COL,NM=CYX_NAME;
+    var colOf=function(d){for(var i=0;i<RR.length;i++)if(d>=RR[i][1]&&d<=RR[i][2])return COL[RR[i][0]];return COL.luteal};
+    var cx=170,cy0=170,R=150,r=104,g=.012,svg="";
+    var pt=function(a,q){return[(cx+q*Math.sin(a)).toFixed(2),(cy0-q*Math.cos(a)).toFixed(2)]};
+    var hasCur=!I.none&&!I.before&&cd>=1&&cd<=N;
+    for(var d=1;d<=N;d++){
+      var a0=(d-1)/N*6.2832+g,a1=d/N*6.2832-g,c=hasCur&&d===cd,RO=c?R+8:R,RI=c?r-6:r,p1=pt(a0,RO),p2=pt(a1,RO),p3=pt(a1,RI),p4=pt(a0,RI);
+      var cl=I.none||I.before?"#3a3341":colOf(d);
+      svg+='<path d="M'+p1+' A'+RO+' '+RO+' 0 0 1 '+p2+' L'+p3+' A'+RI+' '+RI+' 0 0 0 '+p4+'Z" fill="'+cl+'" opacity="'+(c?1:(hasCur&&d<cd?.7:1))+'"'+(c?' stroke="#fff" stroke-width="3"':'')+'/>';
+      var mm=pt((a0+a1)/2,(RO+RI)/2);
+      svg+='<text x="'+mm[0]+'" y="'+(+mm[1]+5)+'" text-anchor="middle" font-family="inherit" font-weight="700" font-size="'+(c?18:(N>34?13:15))+'" fill="'+(I.none||I.before?"#bdb2bb":"#14111a")+'">'+d+'</text>';
+    }
+    var pc=ph&&COL[ph]?COL[ph]:"#bdb2bb";
+    var lab=isT?"Cycle day":selD.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    var mid=I.none?'<small>Cycle</small><b class="sm">Tap Log period to start</b>':I.before?'<small>'+lab+'</small><b class="sm">Before your first logged period</b>':'<small>'+lab+(isT?'':' · day')+'</small><b>'+cd+'</b><span>'+(ph&&NM[ph]?NM[ph]:"Period may be due")+'</span>';
+    var leg=RR.map(function(x){return '<span style="--pc:'+COL[x[0]]+'"><i></i>'+NM[x[0]]+'</span>'}).join("");
+    var ring='<div class="cz-card"><div class="cz-wheel" style="--pc:'+pc+'" role="img" aria-label="Cycle wheel. '+(hasCur?"Day "+cd+" of "+N:"No current day")+'"><svg viewBox="0 0 340 340">'+svg+'</svg><div class="cz-mid">'+mid+'</div></div><div class="cz-leg">'+leg+'</div></div>';
+    var here="";
+    if(ph&&CYX_HV[ph]&&!I.none&&!I.before){
+      var rg=null;RR.forEach(function(x){if(x[0]===ph)rg=x});var T=CY_TXT[ph];
+      here='<div class="cz-card" style="--pc:'+pc+'"><span class="cz-tag">'+(isT?"You’re here":"This day")+'</span><h2 class="czh">'+T.n+'</h2><p class="cz-d">'+(rg?(rg[1]===rg[2]?"Day "+rg[1]:"Days "+rg[1]+" to "+rg[2]):"")+'</p>'
+       +'<div class="cz-kv"><h4>What’s happening</h4><p>'+CYX_HV[ph][0]+'</p></div><div class="cz-kv"><h4>Vibe</h4><p>'+CYX_HV[ph][1]+'</p></div><div class="cz-kv"><h4>Energy</h4><p>'+T.e+'</p></div><div class="cz-kv"><h4>Workouts</h4><p>'+T.w+'</p></div></div>';
+    }
+    var i0=out.indexOf('<div class="card cyx cyx-hero"');
+    if(i0>=0)out=out.slice(0,i0)+ring+here+out.slice(i0);
+    var i1=out.indexOf('<div class="card cyx"><h2>Your phases</h2>'),i2=out.indexOf('<h3 class="cyx-h3">');
+    if(i1>=0&&i2>i1)out=out.slice(0,i1)+out.slice(i2);
+  }catch(e){}
+  return out;
+};
 view=fromHash();render();
 })();
 </script>
