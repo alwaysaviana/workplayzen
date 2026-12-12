@@ -3221,7 +3221,7 @@ var LEARN=[
  ["Protein: helps you build and recover",["<b>What it does for you:</b> helps you build and keep muscle, recover after workouts, and feel full for longer.","<b>Why you want it:</b> without enough, you may feel run down, recover slowly, or get hungry soon after you eat.","<b>Easy sources:</b> eggs, chicken, beef, fish, Greek yogurt, tofu, beans, lentils, cottage cheese.","<b>Easy start:</b> add a palm-sized portion to each meal."]],
  ["Carbs: give you energy",["<b>What they do for you:</b> they are your body's favorite fuel for energy, focus, and workouts.","<b>Why you want them:</b> without enough, you may feel sluggish, foggy, or flat during your day and your workouts.","<b>Easy sources:</b> rice, oats, potatoes, fruit, bread, pasta, beans.","<b>Easy start:</b> add a fist-sized portion to meals, a little more on days you train."]],
  ["Fat: keeps you steady and satisfied",["<b>What it does for you:</b> helps you feel satisfied after a meal, gives you steady, longer-lasting energy, and supports your hormones, skin, and mood.","<b>Why you want it:</b> without enough, meals may not feel satisfying, and you may find yourself snacking more.","<b>Easy sources:</b> olive oil, avocado, nuts, seeds, eggs, salmon, cheese.","<b>Easy start:</b> add a thumb-sized portion to meals."]],
- ["A simple starting ratio",["A common starting mix is about <b>25% protein, 45% carbs, and 30% fat</b> of your daily food. For example, on 2,000 calories a day, that's roughly 125 g protein, 225 g carbs, and 67 g fat.","You can nudge it to fit your life: more protein if you lift or feel hungry a lot, more carbs if you're very active or low on energy, and a little more fat if meals leave you unsatisfied.","This is a starting point, not a rule. The Calculator tab can give you your own numbers, and you can change them anytime."]],
+ ["A simple starting ratio",["A common starting mix is about <b>25% protein, 45% carbs, and 30% fat</b> of your daily food. Picture a plate that's roughly a quarter protein, just under half carbs, and the rest fat. For a lot of people that lands around 125 g protein, 225 g carbs, and 67 g fat a day.","<span class=\"lcnote\">These gram amounts are examples based on a 2,000-calorie day, the general reference used on nutrition labels. It isn't a personal recommendation. Your own needs may be higher or lower.</span>","You can nudge it to fit your life: more protein if you lift or feel hungry a lot, more carbs if you're very active or low on energy, and a little more fat if meals leave you unsatisfied.","This is a starting point, not a rule. The Calculator tab can give you your own numbers, and you can change them anytime."]],
  ["Why it's different for everyone",["Your age, size, activity, sleep, stress, health, and food access all change what your body needs. Two people can eat very differently and both be well nourished.","If you have a health condition, take medication, or are pregnant or breastfeeding, a registered dietitian or doctor can personalize this for you."]]
 ];
 function fuelCard(){
@@ -10590,11 +10590,11 @@ var MINFO={
  c:{t:"Carbs",c:"#b9a6ff",what:"Carbs are your body's main fuel. They are broken down into glucose, which powers your brain and muscles.",
   why:["Fuel your workouts so you can lift and move well.","Help your muscles recover and refill their energy stores.","Fiber-rich carbs support digestion and fullness.","Give you steady energy through the day."],
   src:["Oats and whole grains","Rice, quinoa, pasta","Potatoes and sweet potatoes","Fruit and berries","Beans and lentils","Whole-grain bread","Corn and squash","Milk and yogurt"],
-  myths:[["Carbs make you gain weight.","Eating more calories than you use does, not one particular macro."],["Eating carbs at night turns into fat.","Your body does not run on a clock like that. Your total for the day matters most."],["All carbs are bad.","Carbs that come with fiber, like oats, fruit, and beans, act very differently from sweets. Carbs are used for energy and are necessary for your body to work well."],["You need to go low-carb to lose fat.","Fat loss comes from eating a little less than you use. Low-carb works for some people, but it is not required."],["Fruit is too sugary.","Whole fruit comes with fiber, water, and vitamins, so it is not the same as added sugar. Although, it is best not to have fruit right before bed. Try to eat your fruits earlier in the day."]]},
- f:{t:"Fats",c:"#6fe3ff",what:"Fat gives you long-lasting energy and has more calories per gram than protein or carbs. Your body needs it to work well.",
+  myths:[["Carbs make you gain weight.","Eating more than your body uses over time does, not one particular macro."],["Eating carbs at night turns into fat.","Your body does not run on a clock like that. Your total for the day matters most."],["All carbs are bad.","Carbs that come with fiber, like oats, fruit, and beans, act very differently from sweets. Carbs are used for energy and are necessary for your body to work well."],["You need to go low-carb to lose fat.","Fat loss comes from eating a little less than you use. Low-carb works for some people, but it is not required."],["Fruit is too sugary.","Whole fruit comes with fiber, water, and vitamins, so it is not the same as added sugar. Although, it is best not to have fruit right before bed. Try to eat your fruits earlier in the day."]]},
+ f:{t:"Fats",c:"#6fe3ff",what:"Fat gives you long-lasting energy and keeps you full. It's the most concentrated of the three, so a little goes a long way. Your body needs it to work well.",
   why:["Supports your hormones and brain.","Helps you absorb vitamins A, D, E, and K.","Keeps skin and hair healthy.","Helps you feel satisfied after a meal.","Omega-3 fats support your heart and brain."],
   src:["Olive oil","Avocado","Nuts and seeds","Nut butter","Eggs","Salmon and other fatty fish","Cheese and full-fat yogurt","Chia and flax seeds","Dark chocolate"],
-  myths:[["Eating fat makes you fat.","Eating more calories than you use does. Fat is just calorie-dense, so portions matter."],["All fat is bad for your heart.","Fats from olive oil, nuts, and fish support heart health. Keep saturated fat moderate and skip trans fats."],["Eggs are dangerous because of cholesterol.","For most people, the cholesterol in food has a small effect. If you have high cholesterol, ask your doctor."],["Low-fat means healthy.","Low-fat foods often have extra sugar added to make up for the taste."]]}
+  myths:[["Eating fat makes you fat.","Eating more than your body uses over time does. Fat is very concentrated, so portions matter."],["All fat is bad for your heart.","Fats from olive oil, nuts, and fish support heart health. Keep saturated fat moderate and skip trans fats."],["Eggs are dangerous because of cholesterol.","For most people, the cholesterol in food has a small effect. If you have high cholesterol, ask your doctor."],["Low-fat means healthy.","Low-fat foods often have extra sugar added to make up for the taste."]]}
 };
 var _fl468=fuelLearn;
 fuelLearn=function(){
@@ -13372,7 +13372,7 @@ fix267=function(){
     var row=add.parentNode;
     row.insertAdjacentHTML("beforeend",e.ss?'<button type="button" class="btn ghost small" data-act="ssrm">Remove superset</button>':'<button type="button" class="btn ghost small" data-act="ssadd">Add superset</button>');
     if(!e.ss)return;
-    var fs=c.querySelector(".fsets"),ld=!!c.querySelector('[data-fs="0|w"]'),sec0=/sec/.test((c.querySelector(".fset .lwf em")||{}).textContent||""),sec=(e.ss.u||(sec0?"sec":"reps"))==="sec";
+    var fs=c.querySelector(".fsets"),ld=!!c.querySelector('[data-fs="0|w"]'),sec0=/sec/.test((c.querySelector(".fset .lwf em")||{}).textContent||""),sec=(e.ss.u||"reps")==="sec";
     var h='<div class="ssblk"><span class="tag">Superset</span><h2 class="rnx ssx" contenteditable="true" spellcheck="false" data-ssx="1" data-ph="Name this exercise" aria-label="Superset exercise name. Tap to edit.">'+esc(e.ss.n||"")+'</h2><div class="lwt"><button type="button" class="lwsw" role="switch" aria-checked="'+sec+'" data-act="ssu" data-exi="'+ei+'"><span>'+(sec?"Change seconds to reps":"Change reps to seconds")+'</span><i></i></button></div><div class="fsets"><div class="fset fsh"><span></span><span>'+(sec?"Seconds":"Reps")+'</span><span>'+(ld?"Weight":"")+'</span><span></span></div>';
     e.ss.sets.forEach(function(x,i){
       h+='<div class="fset"><b>Set '+(i+1)+'</b><span class="lwf"><input type="text" inputmode="numeric" data-ss="'+i+'|r" aria-label="Superset reps for set '+(i+1)+'" value="'+esc(x.r)+'"><em>'+(sec?"sec":"reps")+'</em></span>'+(ld?'<span class="lwf"><input type="text" inputmode="decimal" data-ss="'+i+'|w" aria-label="Superset weight for set '+(i+1)+'" value="'+esc(x.w)+'"><em>lb</em></span>':'<span class="hint">—</span>')+ssCheck(x,i,A)+'</div>'});
@@ -15856,7 +15856,7 @@ act=function(a,d){
     f.workouts.push({id:id,name:"Today: "+areas.join(", "),type:"Strength Training",mg:fMG(list),lv:"Custom",ex:list,ts:Date.now()});
     session.wb.open=false;session.wb.solo=false;session.fv={v:"wo",id:id,pid:"",slot:""};save();render();window.scrollTo(0,0);return;
   }
-  if(a==="ssu"&&A){var e=A.ex[A.cur];if(e&&e.ss){var c=document.querySelector('.fgx[data-exi="'+A.cur+'"]'),m=!!(c&&/sec/.test((c.querySelector(".fset .lwf em")||{}).textContent||""));e.ss.u=((e.ss.u||(m?"sec":"reps"))==="sec")?"reps":"sec";save();render()}return}
+  if(a==="ssu"&&A){var e=A.ex[A.cur];if(e&&e.ss){var c=document.querySelector('.fgx[data-exi="'+A.cur+'"]'),m=!!(c&&/sec/.test((c.querySelector(".fset .lwf em")||{}).textContent||""));e.ss.u=((e.ss.u||"reps")==="sec")?"reps":"sec";save();render()}return}
   if(a==="sspick"&&A){var e2=A.ex[A.cur];if(e2&&e2.ss){e2.ss.n=d.n;save();render()}return}
   if(a==="fnote"&&A){session.fNoteOpen=session.fNoteOpen||{};var k=d.k;session.fNoteOpen[k]=!session.fNoteOpen[k];render();return}
   if(A&&a==="frtedit"){
@@ -18083,6 +18083,50 @@ var _f1340=fix267;fix267=function(){var r=_f1340.apply(this,arguments);try{
     }
   }
 }catch(e){}return r};
+
+/* v1342 back button: smaller squared outline (option B) */
+(function(){var st=document.createElement("style");st.id="_st1342";st.textContent="html body #app .subbtn.backicon,html body #app button.backicon{width:32px!important;height:32px!important;min-width:0!important;padding:0!important;border-radius:10px!important;display:inline-flex!important;align-items:center;justify-content:center}html body #app .subbtn.backicon svg,html body #app button.backicon svg{width:17px!important;height:17px!important;stroke-width:2.4}html body:not(.wbeige) #app .subbtn.backicon,html body:not(.wbeige) #app button.backicon{color:#fff!important}html body:not(.wbeige) #app .subbtn.backicon *,html body:not(.wbeige) #app button.backicon *{color:#fff!important;stroke:#fff!important}";document.head.appendChild(st)})();
+var _lcs=document.createElement("style");_lcs.id="_st1343";_lcs.textContent="html body #app .lcnote{display:block;font-size:15px;opacity:.8;font-style:italic}";document.head.appendChild(_lcs);
+/* v1344: tapping the next set's check only ends the previous rest timer if something was typed in that set */
+var _noFin1344=false;
+var _FFB1344=fsFinalizeBefore,_SSF1344=ssFinalize;
+fsFinalizeBefore=function(A,j){if(_noFin1344)return;return _FFB1344(A,j)};
+ssFinalize=function(e,j){if(_noFin1344)return false;return _SSF1344(e,j)};
+var _a1344=act;
+act=function(a,d){
+  _noFin1344=false;
+  try{
+    var A=FS().active;
+    if(A&&(a==="fset"||a==="sscheck")){
+      var e=A.ex[A.cur],st=e&&(a==="fset"?e.sets[+d.i]:(e.ss&&e.ss.sets[+d.i]));
+      if(st&&!st.done&&!String(st.w||"").trim()&&!String(st.r||"").trim())_noFin1344=true;
+    }
+  }catch(x){}
+  try{return _a1344(a,d)}finally{_noFin1344=false}
+};
+/* v1345: Complete morning gratitude only after "How are you feeling this morning?" is answered */
+var _a1345=act;
+act=function(a,d){
+  if(a==="mgdone"){var ok=S.moodLog.some(function(e){return e.date===today()&&moodSlot(e)==="morning"});if(!ok){toast("Tell me how you're feeling first");return}}
+  return _a1345(a,d)};
+/* v1346: main exercise uses the same toggle switch as the superset; workout buttons in the soft gray of "Suggested" */
+(function(){var st=document.createElement("style");st.id="_st1346";st.textContent='html body #app .fgx .btn.small,html body #app .fgx .btn.ghost.small,html body #app .fgx .fsets+.row .btn,html body #app .fgx [data-act="fform2"],html body #app .fgx .enb{color:#bdb2bb!important;border-color:#bdb2bb!important;background:transparent!important}html body #app .fgx .fhd1346{font-size:inherit;color:inherit;font-weight:inherit;text-decoration:none}';document.head.appendChild(st)})();
+var _f1346=fix267;
+fix267=function(){var r=_f1346.apply(this,arguments);try{
+  var app=document.getElementById("app"),A=FS().active;
+  if(app&&A){
+    [].forEach.call(app.querySelectorAll(".fgx"),function(c){
+      var ei=parseInt(c.getAttribute("data-exi"),10),e=A.ex[ei];if(!e)return;
+      var fs=[].filter.call(c.querySelectorAll(".fsets"),function(x){return !x.closest(".ssblk")})[0];if(!fs)return;
+      var hd=fs.querySelectorAll(".fsh .fhd");
+      [].forEach.call(hd,function(b){var sp=document.createElement("span");sp.className="fhd1346";sp.textContent=b.textContent.replace(/\s*\u21C4\s*/,"");b.parentNode.replaceChild(sp,b)});
+      if(c.querySelector(".lwt.main1346"))return;
+      var sec=(typeof fgExU==="function"?fgExU(e)==="sec":e.u==="sec"),bw=!!e.bw;
+      var sw=function(act,on,txt){return '<div class="lwt main1346"><button type="button" class="lwsw" role="switch" aria-checked="'+on+'" data-act="'+act+'"><span>'+txt+'</span><i></i></button></div>'};
+      fs.insertAdjacentHTML("beforebegin",sw("fu",sec,sec?"Change seconds to reps":"Change reps to seconds"));
+    });
+  }
+  }catch(x){}return r};
 view=fromHash();render();
 })();
 </script>
