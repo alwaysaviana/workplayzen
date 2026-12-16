@@ -5102,7 +5102,7 @@ function fProgressView(){
   h+='<div class="card"><h2>Completed programs</h2>'+(f.progDone.length?'<ul class="list">'+f.progDone.map(function(x){var p=PROGM[x.id];return '<li class="item"><span class="tx">'+esc(p?p.name:x.id)+'</span><span class="hint">'+new Date(x.ts).toLocaleDateString()+'</span></li>'}).join("")+'</ul>':'<p class="hint">Finish every workout in a program and it lands here.</p>')+'</div>';
   /* history */
   var hist=S.activities.filter(function(x){return x.kind==="workout"}).sort(function(x,y){return y.ts-x.ts});
-  h+='<div class="card"><h2>History</h2>'+(hist.length?'<ul class="list">'+hist.slice(0,6).map(fHistRow).join("")+'</ul>'+(hist.length>6?'<div class="row">'+fbtn("btn ghost small","fnav",{v:"hist"},"See all ("+hist.length+")")+'</div>':""):'<p class="hint">No workouts yet.</p>')+'<div class="row">'+fbtn("btn ghost small","wkv",{v:"workouts"},"Log your own workout")+'</div></div>';
+  h+='<div class="card"><h2>History</h2>'+(hist.length?'<ul class="list">'+hist.slice(0,6).map(fHistRow).join("")+'</ul>'+(hist.length>6?'<div class="row">'+fbtn("btn ghost small","fnav",{v:"hist"},"See all ("+hist.length+")")+'</div>':""):'<p class="hint">No workouts yet.</p>')+'</div>';
   return h+wkCalCard();
 }
 function fHistRow(a){
@@ -18127,6 +18127,93 @@ fix267=function(){var r=_f1346.apply(this,arguments);try{
     });
   }
   }catch(x){}return r};
+/* v1348: highlight every selected "how do you feel" answer (multi-select) on all screens */
+var _f1348=fix267;
+fix267=function(){var r=_f1348.apply(this,arguments);try{
+  var app=document.getElementById("app");if(!app)return r;
+  ["fdfelt","qdfelt","sefelt","wlfelt"].forEach(function(act0){
+    var o=act0==="fdfelt"?session.fdone:act0==="qdfelt"?session.qd:act0==="sefelt"?session.sedit:null,cur=act0==="wlfelt"?session.wlFelt:(o&&o.felt),L=String(cur||"").split(", ");
+    [].forEach.call(app.querySelectorAll('[data-act="'+act0+'"]'),function(b){b.setAttribute("aria-pressed",L.indexOf(b.getAttribute("data-f"))>=0?"true":"false")})});
+  [].forEach.call(app.querySelectorAll(".fgx p.hint"),function(h){if(/^Last time: \d+ sets?(, top|$)/.test(h.textContent))h.remove()});
+  [].forEach.call(app.querySelectorAll(".fgx.fdn"),function(c){
+    var t=c.querySelector(".fgh .tag");if(t&&/ · Done$/.test(t.textContent))t.textContent=t.textContent.replace(/ · Done$/,"");
+    var h2=c.querySelector("h2");if(h2&&!c.querySelector(".fdnchk")){var w=document.createElement("div");w.style.cssText="display:flex;align-items:center;gap:10px";h2.parentNode.insertBefore(w,h2);w.appendChild(h2);w.insertAdjacentHTML("beforeend",'<span class="fdnchk" style="display:inline-flex;flex:none">'+neonCheck("#ff4fa3","#ffe0ee","rgba(255,79,163,.9)").replace('width="20" height="18"','width="24" height="22"')+'</span>')}});
+
+  }catch(e){}return r};
+/* v1349: Log a Workout / Follow a program still open while a workout is in progress; Repeat button on past workouts */
+var _a1349=act;
+act=function(a,d){
+  var f=FS();
+  if(a==="wkloggo"&&f.active){session.wkPop=false;session.qFromWork=true;session.qlog="work";session.qwElse=false;render();return}
+  if((a==="lgscratch"||a==="wbhome")&&f.active){toast("Finish or discard your current workout first");session.qlog="";session.qFromWork=false;session.wkv="fit";session.fv={v:"guided"};window.scrollTo(0,0);render();return}
+  if(a==="fredo"){
+    var s=f.sessions.filter(function(x){return x.id===d.id})[0];if(!s)return;
+    if(f.active){toast("Finish or discard your current workout first");session.wkv="fit";session.fv={v:"guided"};render();return}
+    f.active={id:uid(),wid:"",name:s.name||"Workout",scratch:true,pid:"",slot:"",start:Date.now(),acc:0,seg:Date.now(),seen:Date.now(),cur:0,restEnd:null,restLeft:0,
+      ex:s.ex.map(function(e){var n=Math.max(1,e.sets.length),r0=(e.sets[0]&&e.sets[0].r)||"10";return {n:e.n,xid:e.xid,reps:String(r0),rest:60,skipped:false,
+        sets:e.sets.map(function(x){return {w:(x.w!=null?x.w:(x.wt||"")),r:"",done:false}})}})};
+    session.fFin="";session.fForm=false;session.fRep=null;session.fAdd=null;session.fdone=null;session.qlog="";session.qFromWork=false;
+    go("work");session.wkv="fit";session.fv={v:"guided"};save();window.scrollTo(0,0);render();toast("Workout ready. Same exercises as last time.");return}
+  return _a1349(a,d)};
+var _fhr1349=fHistRow;
+fHistRow=function(a){var o=_fhr1349(a),sx=a.sid&&FS().sessions.filter(function(x){return x.id===a.sid})[0];
+  if(sx&&sx.ex&&sx.ex.length)o=o.replace(/<\/li>$/,fbtn("btn ghost small","fredo",{id:sx.id},"Repeat")+"</li>");return o};
+/* v1351: Repeat a workout: 2x2 choice in Log a Workout (+ picker) and "Repeat this workout" on a calendar day */
+function rpSessions(){var f=FS();return (f.sessions||[]).filter(function(x){return x.ex&&x.ex.length}).sort(function(a,b){return b.ts-a.ts})}
+var _a1351=act;
+act=function(a,d){
+  if(a==="lgrepeat"){session.qlog="";session.qFromWork=false;session.wkPop=false;session.rpPick=true;render();return}
+  if(a==="rpclose"){session.rpPick=false;render();return}
+  if(a==="fredo"){session.rpPick=false}
+  return _a1351(a,d)};
+var _f1351=fix267;
+fix267=function(){var r=_f1351.apply(this,arguments);try{
+  var app=document.getElementById("app");if(!app)return r;
+  var ch=document.querySelector(".qlpop .lgchooser");
+  if(ch&&ch.querySelector('[data-act="lgprog"]')&&!ch.querySelector('[data-act="lgrepeat"]')){
+    var a=ch.querySelector('[data-act="lgscratch"]'),b=ch.querySelector('[data-act="wbhome"]')||ch.querySelector('[data-act="lgchoosego"]'),p=ch.querySelector('[data-act="lgprog"]');
+    var q=document.createElement("button");q.type="button";q.className=a.className;q.setAttribute("data-act","lgrepeat");q.textContent="Repeat a workout";ch.appendChild(q);
+    var sp=function(el,o){for(var k in o)el.style.setProperty(k,o[k],"important")};
+    sp(ch,{"display":"grid","grid-template-columns":"1fr 1fr","gap":"8px"});
+    [[a,1,1],[q,2,1],[b,1,2],[p,2,2]].forEach(function(t){if(!t[0])return;sp(t[0],{"grid-column":String(t[1]),"grid-row":String(t[2]),"height":"100%","margin":"0","width":"100%","padding":"10px 6px"})});
+    sp(q,{"background":"#000","color":"#fff","border":"2px solid #35e0b0","box-shadow":"none"});
+  }
+  [].forEach.call(app.querySelectorAll(".rppop"),function(x){x.remove()});
+  if(session.rpPick){
+    var L=rpSessions().slice(0,10);
+    var h='<div class="qmpop qlpop rppop" role="dialog" aria-modal="true" aria-label="Repeat a workout"><div class="qmbk" data-act="rpclose"></div><div class="qmbox"><div class="card qlcard" style="border:2px solid #35e0b0"><h2 style="color:#35e0b0">Repeat a workout</h2>';
+    if(!L.length)h+='<p class="hint">Finish a gym workout and it will show up here.</p>';
+    else h+='<ul class="list" style="max-height:52vh;overflow:auto;margin:0">'+L.map(function(x){var nm=(x.name&&x.name!=="Workout")?x.name:x.ex.slice(0,3).map(function(e){return e.n}).join(", ");
+      return '<li class="item" style="align-items:center"><span class="tx"><b>'+esc(nm)+'</b><br><span class="hint">'+esc(fmtT(x.ts))+' · '+x.ex.length+(x.ex.length===1?' exercise':' exercises')+'</span></span><button type="button" class="btn small" data-act="fredo" data-id="'+x.id+'">Repeat</button></li>'}).join("")+'</ul>';
+    h+='<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn ghost small" data-act="rpclose">Cancel</button></div></div></div></div>';
+    app.insertAdjacentHTML("beforeend",h);
+  }
+  if(session.ccDay){
+    var cc=document.getElementById("cc_what"),it=cc&&cc.closest(".item");
+    if(it&&!it.querySelector(".ccrep")){
+      var ss=rpSessions().filter(function(x){return x.date===session.ccDay});
+      if(ss.length){var hb=it.querySelector(":scope > b"),html=ss.map(function(x){var nm=(x.name&&x.name!=="Workout")?x.name:x.ex.slice(0,2).map(function(e){return e.n}).join(", ");
+        return '<button type="button" class="btn small ccrep" data-act="fredo" data-id="'+x.id+'" style="align-self:flex-start">Repeat this workout'+(ss.length>1?': '+esc(nm):'')+'</button>'}).join("");
+        var fb2=[].filter.call(it.querySelectorAll(":scope > b"),function(x){return /Forgot to log/.test(x.textContent)})[0];if(fb2)fb2.insertAdjacentHTML("beforebegin",html);else if(hb)hb.insertAdjacentHTML("afterend",html)}
+    }
+  }
+  }catch(e){}return r};
+/* v1352: Workout history merged into Detailed progress (30-day + week-over-week charts); calendar removed from Detailed progress */
+var _a1352=act;
+act=function(a,d){if(a==="fopen"&&d&&d.v==="hist"){d=Object.assign({},d,{v:"progress"})}return _a1352(a,d)};
+var _f1352=fix267;
+fix267=function(){var r=_f1352.apply(this,arguments);try{
+  var app=document.getElementById("app");if(!app||view!=="work")return r;
+  [].forEach.call(app.querySelectorAll('[data-act="fopen"][data-v="hist"]'),function(b){b.remove()});
+  var heads=[].slice.call(app.querySelectorAll("h2"));
+  var wk=heads.filter(function(h){return /^This week vs last week$/i.test(h.textContent.trim())})[0];
+  if(wk&&!app.querySelector(".whc")){wk.closest(".card").insertAdjacentHTML("afterend",wh30Html()+whWeekHtml())}
+  var sh=heads.filter(function(h){return /how are you showing up/i.test(h.textContent)})[0];
+  if(sh&&wk){var c=sh.closest(".card");
+    [].slice.call(c.children).forEach(function(x){
+      if(x===sh||x.classList.contains("row")||x.classList.contains("callegend")||x.classList.contains("cons")||(x.tagName==="P"&&/Tap a day/i.test(x.textContent))||/Tap to hide or show markers/i.test(x.textContent)&&!x.querySelector("h3")||(x.tagName==="DIV"&&!x.className&&/Tap to hide or show markers|^SMTWTFS/.test(x.textContent.replace(/\s+/g,"")))||(x.tagName==="DIV"&&/^(S|M|T|W|F)/.test(x.textContent.trim())&&x.querySelectorAll("button").length>=28))x.remove()});
+  }
+  }catch(e){}return r};
 view=fromHash();render();
 })();
 </script>
